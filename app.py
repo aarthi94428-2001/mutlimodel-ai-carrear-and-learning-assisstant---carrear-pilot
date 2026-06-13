@@ -6,20 +6,19 @@ Streamlit dashboard — resume analysis, job matching, RAG, and more.
 import streamlit as st
 import hashlib
 
-from src.ats_scorer import score_ats
-from src.career_advisor import recommend_career
-from src.course_recommender import recommend_courses
-from src.demo_data import get_sample_job, get_sample_resume, get_sample_study_notes
-from src.document_parser import extract_pdf_text
-from src.interview_questions import generate_interview_questions
-from src.job_matcher import match_job
-from src.gemini_service import is_configured
-from src.rag_chatbot import KnowledgeBase
-from src.resume_analyzer import analyze_resume
-from src.resume_parser import extract_resume_text
-from src.roadmap_generator import generate_roadmap
-from src.skill_gap import analyze_skill_gap
-
+from ats_scorer import score_ats
+from career_advisor import recommend_career
+from course_recommender import recommend_courses
+from demo_data import get_sample_job, get_sample_resume, get_sample_study_notes
+from document_parser import extract_pdf_text
+from interview_questions import generate_interview_questions
+from job_matcher import match_job
+from gemini_service import is_configured
+from rag_chatbot import KnowledgeBase
+from resume_analyzer import analyze_resume
+from resume_parser import extract_resume_text
+from roadmap_generator import generate_roadmap
+from skill_gap import analyze_skill_gap
 if 'setup_done' not in st.session_state:
     st.set_page_config(
         page_title="Career Pilot",
