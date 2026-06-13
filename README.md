@@ -1,32 +1,117 @@
-# mutlimodel-ai-carrear-and-learning-assisstant---carrear-pilot
-Carrear Pilot AI is an intelligent career development platform designed to help students and job seekers make informed career decisions through personalized AI-driven insights. The application integrates resume analysis, job-role matching, skill gap assessment, learning roadmap generation, interview preparation, project recommendations, and document-based learning assistance into a unified platform.
+# Career Pilot
 
-The system analyzes user resumes and compares them against industry-specific job requirements to identify strengths, missing competencies, and improvement opportunities. Based on the user's career goals and existing skill set, CareerPilot AI generates customized learning plans, recommends high-impact projects, and provides role-specific interview preparation resources.
+A Streamlit web app that analyzes resumes, matches job descriptions, identifies skill gaps, recommends courses, builds learning roadmaps, generates interview questions, and answers questions from uploaded study PDFs using **RAG** (Retrieval-Augmented Generation).
 
-A built-in document intelligence module allows users to upload study materials, technical documents, and learning resources, enabling an interactive question-answering experience powered by Retrieval-Augmented Generation (RAG). This helps users efficiently learn from their own content and build domain knowledge.
+## Features
 
-The platform also includes secure user authentication, personalized dashboards, profile management, activity tracking, and recommendation history, creating a complete career growth ecosystem. Developed using Python, Streamlit, Gemini AI, NLP techniques, vector search, and modern web technologies, CareerPilot AI delivers a practical solution for career planning, skill development, and professional growth.
+| Module | Description |
+|--------|-------------|
+| Resume Analysis | Extract skills, education, projects, certifications |
+| Job Matching | Match score, missing skills, ATS keywords |
+| ATS Score | Resume compatibility score vs job |
+| Skill Gap | Missing skills ranked by priority |
+| Course Recommendations | YouTube, Coursera, Udemy suggestions |
+| Learning Roadmap | 1 / 3 / 6 month study plan |
+| Interview Prep | Role-specific questions by level |
+| PDF Chatbot (RAG) | Q&A over uploaded study materials |
 
-Key Features
-Resume Analysis and Skill Extraction
+## Architecture
 
-Job Description Matching and Compatibility Scoring
+```
+User
+  │
+  ▼
+Streamlit Web App (app.py)
+  │
+  ├─ Resume Parser (PyMuPDF, python-docx)
+  ├─ PDF Knowledge Base
+  │     └─ SentenceTransformer → FAISS
+  │
+  └─ Google Gemini API
+        └─ Analysis, matching, recommendations, RAG answers
+```
 
-Skill Gap Identification and Improvement Suggestions
+## Tech stack
 
-Personalized Learning Roadmaps
+- **UI:** Streamlit
+- **LLM:** Google Gemini (free tier via AI Studio)
+- **PDF:** PyMuPDF
+- **RAG:** sentence-transformers (`all-MiniLM-L6-v2`) + FAISS
+- **DOCX:** python-docx
 
-AI-Powered Interview Question Generation
+## Setup
 
-Project Recommendation Engine
+### 1. Clone and create virtual environment
 
-PDF-Based Learning Assistant using RAG
+```bash
+cd "multimodel ai carrer"
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+```
 
-User Authentication and Profile Management
+### 2. API key
 
-Activity History and Progress Tracking
+1. Get a free key: [Google AI Studio](https://aistudio.google.com/apikey)
+2. Copy `.env.example` to `.env`
+3. Set `GEMINI_API_KEY=your_key_here`
 
-Modern Interactive Dashboard
+### 3. Run the app
 
-Technologies Used
-Python, Streamlit, Gemini AI, LangChain, FAISS, SQLite, NLP, Machine Learning, Retrieval-Augmented Generation (RAG), Pandas, and PyMuPDF.
+```bash
+streamlit run app.py
+```
+
+Open `http://localhost:8501` in your browser.
+
+## Usage
+
+1. **Home** — Upload resume (PDF/DOCX), job description, and study PDFs. Click **Build knowledge base** for RAG.
+2. **Resume** — Run AI resume analysis.
+3. **ATS Score** — Get ATS compatibility score.
+4. **Job Match** — Compare resume vs job description.
+5. **Skill Gap** — Enter target role and analyze gaps.
+6. **Courses** — Get course recommendations for skills.
+7. **Roadmap** — Generate a learning plan.
+8. **Interview** — Generate practice questions.
+9. **Study Q&A** — Chat with your uploaded PDFs.
+
+## Project structure
+
+```
+├── app.py                 # Streamlit dashboard
+├── requirements.txt
+├── .env.example
+├── README.md
+├── data/uploads/          # Optional local uploads
+└── src/
+    ├── config.py
+    ├── llm_client.py      # Gemini wrapper
+    ├── resume_parser.py
+    ├── resume_analyzer.py
+    ├── job_matcher.py
+    ├── skill_gap.py
+    ├── course_recommender.py
+    ├── roadmap_generator.py
+    ├── interview_questions.py
+    ├── ats_scorer.py
+    └── rag_chatbot.py     # FAISS + embeddings
+```
+
+## Deploy (Streamlit Community Cloud)
+
+1. Push this repo to GitHub.
+2. Go to [share.streamlit.io](https://share.streamlit.io).
+3. Connect the repo; set `GEMINI_API_KEY` in **Secrets**.
+4. Main file: `app.py`
+
+## Resume project highlights
+
+- Generative AI + NLP + recommendation-style outputs
+- RAG pipeline with vector search
+- Full-stack web UI
+- Deployable on Streamlit Cloud
+
+## License
+
+MIT — use freely for learning and portfolio projects.

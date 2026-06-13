@@ -1,0 +1,17 @@
+.env
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+venv/
+.venv/
+env/
+*.egg-info/
+dist/
+build/
+.streamlit/secrets.toml
+data/uploads/*
+!data/uploads/.gitkeep
+.faiss_cache/
+*.faiss
+*.pkl
